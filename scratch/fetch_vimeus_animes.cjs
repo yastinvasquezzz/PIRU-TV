@@ -12,7 +12,7 @@ async function fetchVimeusAnimes() {
   for (page = 1; page <= totalPages; page++) {
     try {
       console.log(`Fetching Vimeus page ${page}...`);
-      const res = await fetch(`https://vimeus.com/api/listing/animes?page=${page}`, {
+      const res = await fetch(`https://vimeus.net/api/listing/animes?page=${page}`, {
         headers: { 'X-API-Key': API_KEY }
       });
       const data = await res.json();
@@ -51,3 +51,4 @@ async function fetchVimeusAnimes() {
 }
 
 fetchVimeusAnimes();
+

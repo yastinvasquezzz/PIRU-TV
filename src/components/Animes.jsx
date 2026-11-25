@@ -443,9 +443,9 @@ export default function Animes() {
     if (selectedServer === 'vimeus') {
       const vk = VIMEUS_VIEW_KEY ? `&view_key=${encodeURIComponent(VIMEUS_VIEW_KEY)}` : '';
       if (isMovie) {
-        return `https://vimeus.com/e/movie?tmdb=${id}${vk}${VIMEUS_PARAMS}`;
+        return `https://vimeus.net/e/movie?tmdb=${id}${vk}${VIMEUS_PARAMS}`;
       }
-      return `https://vimeus.com/e/anime?tmdb=${id}&se=${selectedSeasonNumber}&ep=${selectedEpisodeNumber}${vk}${VIMEUS_PARAMS}`;
+      return `https://vimeus.net/e/anime?tmdb=${id}&se=${selectedSeasonNumber}&ep=${selectedEpisodeNumber}${vk}${VIMEUS_PARAMS}`;
     }
 
     if (selectedServer === 'cinesrc') {
@@ -1413,3 +1413,4 @@ export default function Animes() {
     </div>
   );
 }
+

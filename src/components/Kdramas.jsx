@@ -536,8 +536,8 @@ export default function Kdramas() {
         hash: `vimeus_${tmdbId}_${s}_${e}`,
         name: 'Vimeus',
         embed: isMovie 
-          ? `https://vimeus.com/e/movie?tmdb=${tmdbId}&view_key=${encodeURIComponent(VIMEUS_VIEW_KEY)}${VIMEUS_PARAMS}` 
-          : `https://vimeus.com/e/serie?tmdb=${tmdbId}&se=${s}&ep=${e}&view_key=${encodeURIComponent(VIMEUS_VIEW_KEY)}${VIMEUS_PARAMS}`,
+          ? `https://vimeus.net/e/movie?tmdb=${tmdbId}&view_key=${encodeURIComponent(VIMEUS_VIEW_KEY)}${VIMEUS_PARAMS}` 
+          : `https://vimeus.net/e/serie?tmdb=${tmdbId}&se=${s}&ep=${e}&view_key=${encodeURIComponent(VIMEUS_VIEW_KEY)}${VIMEUS_PARAMS}`,
         langLabel: '🇲🇽 LAT',
         isLat: true
       }
@@ -1753,3 +1753,4 @@ export default function Kdramas() {
     </div>
   );
 }
+

@@ -853,10 +853,10 @@ export default function Peliculas() {
     if (selectedServer === 'vimeus') {
       const vk = VIMEUS_VIEW_KEY ? `&view_key=${encodeURIComponent(VIMEUS_VIEW_KEY)}` : '';
       if (selectedItem.type === 'movie') {
-        return `https://vimeus.com/e/movie?tmdb=${id}${vk}${VIMEUS_PARAMS}`;
+        return `https://vimeus.net/e/movie?tmdb=${id}${vk}${VIMEUS_PARAMS}`;
       }
       const kind = selectedItem.category === 'Anime' ? 'anime' : 'serie';
-      return `https://vimeus.com/e/${kind}?tmdb=${id}&se=${selectedSeason}&ep=${selectedEpisode}${vk}${VIMEUS_PARAMS}`;
+      return `https://vimeus.net/e/${kind}?tmdb=${id}&se=${selectedSeason}&ep=${selectedEpisode}${vk}${VIMEUS_PARAMS}`;
     }
 
     // ── 2. UNLIMPLAY (Multi-Servidor exclusivo en Audio Latino) ──
@@ -872,10 +872,10 @@ export default function Peliculas() {
       const vk = VIMEUS_VIEW_KEY ? `&view_key=${encodeURIComponent(VIMEUS_VIEW_KEY)}` : '';
       const params = '&title=PIRU_TV&theme=dark&font=v2&overlay=v3&selector=v2&playUI=v2&epanel=v2';
       if (selectedItem.type === 'movie') {
-        return `https://vimeus.com/e/movie?tmdb=${id}${vk}${params}`;
+        return `https://vimeus.net/e/movie?tmdb=${id}${vk}${params}`;
       }
       const kind = selectedItem.category === 'Anime' ? 'anime' : 'serie';
-      return `https://vimeus.com/e/${kind}?tmdb=${id}&se=${selectedSeason}&ep=${selectedEpisode}${vk}${params}`;
+      return `https://vimeus.net/e/${kind}?tmdb=${id}&se=${selectedSeason}&ep=${selectedEpisode}${vk}${params}`;
     }
 
     // ── 3. VIDSRC (Multi-Audio y Subtítulos) ──
@@ -2038,3 +2038,4 @@ export default function Peliculas() {
     </div>
   );
 }
+
