@@ -1635,12 +1635,15 @@ input:focus,
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .episodes-heading {
   font-size: 0.95rem;
   font-weight: 700;
   color: #ffffff;
+  white-space: nowrap;
 }
 
 .season-dropdown {
@@ -1654,6 +1657,7 @@ input:focus,
   cursor: pointer;
   outline: none;
   transition: all 0.2s ease;
+  min-height: 38px;
 }
 
 .season-dropdown:focus {
@@ -1666,7 +1670,9 @@ input:focus,
   gap: 0.45rem;
   max-height: 200px;
   overflow-y: auto;
+  overflow-x: hidden;
   padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .episode-bubble-btn {
@@ -1683,6 +1689,9 @@ input:focus,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 40px;
 }
 
 .episode-bubble-btn:hover {
@@ -1697,6 +1706,103 @@ input:focus,
   border-color: #ff3e8f;
   color: #ffffff;
   box-shadow: 0 0 16px rgba(217, 20, 108, 0.55);
+}
+/* --- Mobile Responsive: Episode Selector & Player --- */
+@media (max-width: 768px) {
+  .modal-tab-body {
+    padding: 1rem 1rem 2rem !important;
+  }
+
+  .episodes-container {
+    padding: 0.9rem 0;
+    margin-bottom: 1rem;
+  }
+
+  .episodes-top-row {
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .episodes-heading {
+    font-size: 0.88rem;
+  }
+
+  .season-dropdown {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.75rem;
+    max-width: 55%;
+  }
+
+  /* On mobile: horizontal scroll strip instead of grid wrap */
+  .episodes-bubbles-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    padding-bottom: 6px;
+    padding-right: 0;
+    /* Snap to episodes */
+    scroll-snap-type: x mandatory;
+    gap: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(217, 20, 108, 0.5) rgba(255,255,255,0.04);
+  }
+
+  .episodes-bubbles-row::-webkit-scrollbar {
+    height: 3px;
+  }
+  .episodes-bubbles-row::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.04);
+    border-radius: 3px;
+  }
+  .episodes-bubbles-row::-webkit-scrollbar-thumb {
+    background: rgba(217, 20, 108, 0.6);
+    border-radius: 3px;
+  }
+
+  .episode-bubble-btn {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    width: 46px;
+    height: 44px;
+    font-size: 0.88rem;
+    border-radius: 10px;
+    touch-action: manipulation;
+  }
+
+  .player-subbar {
+    gap: 0.5rem;
+  }
+
+  .server-selector-row {
+    gap: 0.5rem;
+  }
+
+  .server-pill-btn {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-tab-body {
+    padding: 0.75rem 0.75rem 2rem !important;
+  }
+
+  .episodes-heading {
+    font-size: 0.82rem;
+  }
+
+  .season-dropdown {
+    font-size: 0.75rem;
+    padding: 0.38rem 0.6rem;
+  }
+
+  .episode-bubble-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 0.82rem;
+  }
 }
 
 /* --- Content Information Section --- */
