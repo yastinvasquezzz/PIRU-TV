@@ -1739,35 +1739,65 @@ input:focus,
     overflow-x: auto;
     overflow-y: hidden;
     max-height: none;
-    padding-bottom: 6px;
+    padding: 10px 0 10px 0;
     padding-right: 0;
+    /* CRITICAL: tell browser this area scrolls horizontally only,
+       so vertical page scroll doesn't hijack the gesture */
+    touch-action: pan-x;
+    /* Prevent scroll from propagating to parent modal */
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: none;
     /* Snap to episodes */
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     gap: 0.5rem;
     scrollbar-width: thin;
     scrollbar-color: rgba(217, 20, 108, 0.5) rgba(255,255,255,0.04);
+    -webkit-overflow-scrolling: touch;
+    /* Visual hint that it scrolls */
+    position: relative;
+  }
+
+  /* Fade-out hint on right side to show more episodes exist */
+  .episodes-bubbles-row::after {
+    content: '';
+    position: sticky;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    min-width: 30px;
+    flex-shrink: 0;
+    background: linear-gradient(to left, rgba(14, 16, 26, 0.95), transparent);
+    pointer-events: none;
   }
 
   .episodes-bubbles-row::-webkit-scrollbar {
-    height: 3px;
+    height: 4px;
   }
   .episodes-bubbles-row::-webkit-scrollbar-track {
     background: rgba(255,255,255,0.04);
-    border-radius: 3px;
+    border-radius: 4px;
   }
   .episodes-bubbles-row::-webkit-scrollbar-thumb {
     background: rgba(217, 20, 108, 0.6);
-    border-radius: 3px;
+    border-radius: 4px;
   }
 
   .episode-bubble-btn {
     scroll-snap-align: start;
     flex-shrink: 0;
     width: 46px;
-    height: 44px;
+    height: 46px;
     font-size: 0.88rem;
     border-radius: 10px;
-    touch-action: manipulation;
+    /* Allow horizontal pan on individual buttons too */
+    touch-action: pan-x;
+  }
+
+  /* Make episodes container a scroll isolation zone */
+  .episodes-container {
+    /* Isolate touch in this region */
+    touch-action: pan-x pan-y;
+    isolation: isolate;
   }
 
   .player-subbar {
@@ -1799,9 +1829,14 @@ input:focus,
   }
 
   .episode-bubble-btn {
-    width: 42px;
-    height: 42px;
-    font-size: 0.82rem;
+    width: 44px;
+    height: 44px;
+    font-size: 0.84rem;
+  }
+
+  .episodes-bubbles-row {
+    gap: 0.45rem;
+    padding: 8px 0;
   }
 }
 
