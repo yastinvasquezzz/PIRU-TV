@@ -8,6 +8,7 @@ import localChannelsData from '../data/iptv_spa.json';
 
 const CATEGORIES = [
   { id: 'all', label: '🔥 Todos' },
+  { id: 'openplayer', label: '⚡ OpenPlayer 24/7' },
   { id: 'movies', label: '🎬 Películas y Series' },
   { id: 'sports', label: '⚽ Deportes' },
   { id: 'entertainment', label: '🎭 Entretenimiento' },
@@ -49,6 +50,7 @@ const M3U_URL = 'https://iptv-org.github.io/iptv/languages/spa.m3u';
 
 export default function TvLibre() {
   const [channels, setChannels] = useState(localChannelsData || []);
+  const [openPlayerChannels, setOpenPlayerChannels] = useState([]);
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedCountry, setSelectedCountry] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -84,17 +86,68 @@ export default function TvLibre() {
     ).slice(0, 10);
   }, [watchHistory]);
 
+  // Fetch OpenPlayer 24/7 live channels
+  useEffect(() => {
+    let cancelled = false;
+    async function fetchOpenPlayerChannels() {
+      try {
+        const firstRes = await fetch('https://openplayer.sbs/api/channels?page=1&limit=20');
+        if (!firstRes.ok) return;
+        const firstData = await firstRes.json();
+        const totalPages = firstData.pages || 1;
+        let allRaw = [...(firstData.channels || [])];
+
+        if (totalPages > 1) {
+          const rest = await Promise.all(
+            Array.from({ length: totalPages - 1 }, (_, i) =>
+              fetch(`https://openplayer.sbs/api/channels?page=${i + 2}&limit=20`)
+                .then(r => (r.ok ? r.json() : null))
+                .catch(() => null)
+            )
+          );
+          for (const d of rest) {
+            if (d?.channels) allRaw.push(...d.channels);
+          }
+        }
+
+        if (cancelled) return;
+        const mapped = allRaw
+          .filter(ch => ch && ch.embed)
+          .map((ch, idx) => ({
+            id: `openplayer_${idx}_${ch.name}`,
+            name: ch.name,
+            rawName: ch.name,
+            logo: ch.img || '',
+            group: ch.category || 'OpenPlayer 24/7',
+            country: 'lat',
+            quality: 'HD',
+            url: ch.embed,
+            isEmbed: true
+          }));
+        setOpenPlayerChannels(mapped);
+      } catch (err) {
+        console.warn('OpenPlayer channels fetch error:', err);
+      }
+    }
+    fetchOpenPlayerChannels();
+    return () => { cancelled = true; };
+  }, []);
+
+  const allChannels = useMemo(() => {
+    return [...openPlayerChannels, ...channels];
+  }, [openPlayerChannels, channels]);
+
   // Sync favorites on mount
   useEffect(() => {
     const map = {};
-    (channels || []).forEach(ch => {
+    (allChannels || []).forEach(ch => {
       const key = ch.id || ch.url;
       if (isFavorite(key)) {
         map[key] = true;
       }
     });
     setFavMap(map);
-  }, [channels]);
+  }, [allChannels]);
 
   // Fetch updated live M3U in the background (cached in sessionStorage to avoid main-thread freeze)
   useEffect(() => {
@@ -191,11 +244,13 @@ export default function TvLibre() {
 
   // Filter channels
   const filteredChannels = useMemo(() => {
-    return channels.filter(ch => {
+    return allChannels.filter(ch => {
       // Favorites filter
       if (activeCategory === 'favs') {
         const isFav = favMap[ch.id || ch.url];
         if (!isFav) return false;
+      } else if (activeCategory === 'openplayer') {
+        if (!ch.isEmbed) return false;
       } else if (activeCategory === 'movies') {
         const g = (ch.group || '').toLowerCase();
         if (!g.includes('movie') && !g.includes('series') && !g.includes('cine') && !g.includes('film')) return false;
@@ -241,7 +296,7 @@ export default function TvLibre() {
 
       return true;
     });
-  }, [channels, activeCategory, selectedCountry, searchTerm, favMap]);
+  }, [allChannels, activeCategory, selectedCountry, searchTerm, favMap]);
 
   // Total pages
   const totalPages = Math.max(1, Math.ceil(filteredChannels.length / PAGE_SIZE));
@@ -298,7 +353,8 @@ export default function TvLibre() {
           name: item.title || item.name,
           logo: item.logo || item.poster,
           url: item.url,
-          group: item.group || 'General'
+          group: item.group || 'General',
+          isEmbed: item.isEmbed || (item.url && item.url.includes('/e/channel/'))
         });
       }
     };
@@ -312,14 +368,20 @@ export default function TvLibre() {
   useEffect(() => {
     if (!selectedChannel || !selectedChannel.url) return;
 
-    const video = videoRef.current;
-    if (!video) return;
-
-    // Destroy existing instance
+    // Destroy existing HLS instance if switching to embed or another channel
     if (hlsRef.current) {
       hlsRef.current.destroy();
       hlsRef.current = null;
     }
+
+    if (selectedChannel.isEmbed || selectedChannel.url.includes('/e/channel/')) {
+      setPlayerError(null);
+      setPlayerLoading(false);
+      return;
+    }
+
+    const video = videoRef.current;
+    if (!video) return;
 
     setPlayerError(null);
     setPlayerLoading(true);
@@ -525,7 +587,7 @@ export default function TvLibre() {
             fontWeight: '600'
           }}>
             <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }}></span>
-            {channels.length} Canales Disponibles
+            {allChannels.length} Canales Disponibles
           </span>
 
           {isLoadingLiveM3U && (
@@ -707,13 +769,24 @@ export default function TvLibre() {
 
           {/* Video Container */}
           <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <video
-              ref={videoRef}
-              controls
-              autoPlay
-              playsInline
-              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-            />
+            {selectedChannel.isEmbed || selectedChannel.url?.includes('/e/channel/') ? (
+              <iframe
+                src={selectedChannel.url}
+                title={selectedChannel.name}
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                allow="autoplay; encrypted-media; picture-in-picture"
+                style={{ width: '100%', height: '100%', border: 'none' }}
+              />
+            ) : (
+              <video
+                ref={videoRef}
+                controls
+                autoPlay
+                playsInline
+                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              />
+            )}
 
             {/* Spinner Overlay */}
             {playerLoading && !playerError && (
