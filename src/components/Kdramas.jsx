@@ -512,6 +512,13 @@ export default function Kdramas() {
         isLat: false
       },
       {
+        hash: `openplayer_${tmdbId}_${s}_${e}`,
+        name: 'OpenPlayer',
+        embed: `https://openplayer.sbs/e/${isMovie ? 'movie' : 'tv'}/${tmdbId}${!isMovie ? `/${s}/${e}` : ''}`,
+        langLabel: '⚡ LAT 1080p',
+        isLat: true
+      },
+      {
         hash: `unlimplay_${tmdbId}_${s}_${e}`,
         name: 'UnLimPlay',
         embed: `https://unlimplay.com/f/embed/${isMovie ? 'movie' : 'tv'}/${tmdbId}${!isMovie ? `/${s}/${e}` : ''}`,

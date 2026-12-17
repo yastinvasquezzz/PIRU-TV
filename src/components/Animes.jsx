@@ -43,6 +43,14 @@ const ANIME_SERVERS = [
     quality: '1080p'
   },
   {
+    id: 'openplayer',
+    name: 'OpenPlayer',
+    lang: '🇲🇽 LATINO',
+    badge: '⚡ Nuevo HD',
+    desc: 'Servidor rápido OpenPlayer con soporte directo para animes y películas',
+    quality: '1080p'
+  },
+  {
     id: 'unlimplay',
     name: 'UnLimPlay',
     lang: '🇲🇽 LATINO',
@@ -432,6 +440,13 @@ export default function Animes() {
     if (!selectedAnime) return '';
     const id = selectedAnime.tmdb_id || selectedAnime.id;
     const isMovie = selectedAnime.type === 'movie' || (animeDetails && !animeDetails.seasons);
+
+    if (selectedServer === 'openplayer') {
+      if (isMovie) {
+        return `https://openplayer.sbs/e/movie/${id}`;
+      }
+      return `https://openplayer.sbs/e/anime/${id}/${selectedSeasonNumber}/${selectedEpisodeNumber}`;
+    }
 
     if (selectedServer === 'unlimplay') {
       if (isMovie) {

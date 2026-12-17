@@ -37,6 +37,15 @@ const SERVERS = [
     quality: 'HD'
   },
   {
+    id: 'openplayer',
+    name: 'OpenPlayer',
+    lang: '🇲🇽 LATINO',
+    langGroup: 'latino',
+    badge: '⚡ Nuevo HD',
+    desc: 'Servidor rápido OpenPlayer en Español Latino para películas, series y animes',
+    quality: '1080p'
+  },
+  {
     id: 'unlimplay',
     name: 'UnLimPlay',
     lang: '🇲🇽 LATINO',
@@ -859,7 +868,16 @@ export default function Peliculas() {
       return `https://vimeus.net/e/${kind}?tmdb=${id}&se=${selectedSeason}&ep=${selectedEpisode}${vk}${VIMEUS_PARAMS}`;
     }
 
-    // ── 2. UNLIMPLAY (Multi-Servidor exclusivo en Audio Latino) ──
+    // ── 2. OPENPLAYER (Películas, Series y Animes) ──
+    if (selectedServer === 'openplayer') {
+      if (selectedItem.type === 'movie') {
+        return `https://openplayer.sbs/e/movie/${id}`;
+      }
+      const kind = selectedItem.category === 'Anime' ? 'anime' : 'tv';
+      return `https://openplayer.sbs/e/${kind}/${id}/${selectedSeason}/${selectedEpisode}`;
+    }
+
+    // ── 3. UNLIMPLAY (Multi-Servidor exclusivo en Audio Latino) ──
     if (selectedServer === 'unlimplay') {
       if (selectedItem.type === 'movie') {
         return `https://unlimplay.com/f/embed/movie/${id}`;
