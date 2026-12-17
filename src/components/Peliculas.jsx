@@ -1611,6 +1611,7 @@ export default function Peliculas() {
                 <iframe
                   src={embedUrl}
                   className="player-iframe"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                   allow="autoplay; encrypted-media; picture-in-picture"
                   title={selectedItem.title}

@@ -1408,6 +1408,7 @@ export default function Kdramas() {
                   <iframe
                     src={activePlayerUrl}
                     className="player-iframe"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     title={`${selectedDrama.title} - ${activeEpisode}`}
                     allowFullScreen
                     allow="autoplay; encrypted-media; picture-in-picture"

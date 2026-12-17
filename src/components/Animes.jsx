@@ -996,6 +996,7 @@ export default function Animes() {
                 <iframe
                   src={embedUrl}
                   className="player-iframe"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   title={`${selectedAnime.title} - T${selectedSeasonNumber} E${selectedEpisodeNumber}`}
                   allowFullScreen
                   allow="autoplay; encrypted-media; picture-in-picture"
